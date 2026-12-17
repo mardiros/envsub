@@ -21,7 +21,15 @@ cleandoc:
     rm -rf docs/build
     rm -rf docs/source/develop
 
-test testsuite=default_testsuite: develop
+test: lint typecheck unittest
+
+lint:
+    uv run ruff check .
+
+typecheck:
+    uv run ty check src/python tests
+
+unittest testsuite=default_testsuite: develop
     uv run pytest -sxv {{testsuite}}
 
 lf:
