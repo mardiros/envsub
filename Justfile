@@ -21,7 +21,15 @@ cleandoc:
     rm -rf docs/build
     rm -rf docs/source/develop
 
-test testsuite=default_testsuite: develop
+test: lint typecheck unittest
+
+lint:
+    uv run ruff check .
+
+typecheck:
+    uv run ty check src/python tests
+
+unittest testsuite=default_testsuite: develop
     uv run pytest -sxv {{testsuite}}
 
 lf:
@@ -32,6 +40,7 @@ fmt:
     cargo fmt
     uv run ruff check --fix .
     uv run ruff format src/python tests
+    uv run ty check --fix src/python tests
 
 
 release major_minor_patch: && changelog

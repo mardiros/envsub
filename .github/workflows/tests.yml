@@ -17,8 +17,9 @@ jobs:
   unittests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: chartboost/ruff-action@v1
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - uses: PyO3/maturin-action@v1
@@ -32,6 +33,10 @@ jobs:
       - name: Build tarball
         run: uv build
 
-      - name: "Test sdist"
+      - name: "Check types"
+        run: |
+          uv run ty check src/python
+
+      - name: "Run unit tests"
         run: |
           uv run pytest -sxv
